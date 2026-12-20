@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>После уроков — школьный кружок подготовки к экзаменам</title>
+<meta name="description" content="Бесплатная подготовка к IELTS, TOEFL, Duolingo English Test, HSK, JLPT и математике CSCA для 9–11 классов.">
+<style>
+*{box-sizing:border-box}
+:root{--accent:#fff;--line:#393939;--muted:#bbb}
+html{scroll-behavior:smooth;background:#070707;color:#fafafa;font:17px/1.5 'Helvetica Neue',Arial,sans-serif}
+body,h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:#aaa}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.wrap{width:min(88%,1360px);margin:auto}
+header,footer,nav,.logo,.btn,.stats,summary,.strip{display:flex;align-items:center}
+header,footer,summary,.strip{justify-content:space-between}
+header{height:86px;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{gap:12px;font-weight:600;font-size:19px;letter-spacing:-.04em}
+nav{gap:38px;font-size:15px}
+.hero{overflow:hidden}
+.intro{position:relative;padding:clamp(75px,6.6vw,112px) 0}
+.art{width:47%;position:absolute;top:50%;right:0;transform:translateY(-50%);aspect-ratio:1;pointer-events:none}
+#mainstar{width:100%;display:block;transform:rotate(15deg)}
+.mini{position:absolute;width:18%;right:3%;top:9%;transform:rotate(-12deg)}
+.mini.two{width:12%;left:5%;top:74%;transform:rotate(-7deg)}
+.tag{font:13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:#bbb}
+h1{font-size:clamp(80px,13vw,201px);line-height:.84;letter-spacing:-.052em;margin:0 0 .24em -.05em;font-weight:600}
+.lead{font-size:clamp(19px,1.7vw,27px);line-height:1.26;max-width:22em;letter-spacing:-.029em;text-wrap:balance;color:#ddd}
+.btn{background:white;color:black;width:fit-content;padding:16px 24px;border-radius:35px;font-size:16px;font-weight:500;gap:26px;margin-top:30px}
+.btn:hover{background:#ddd;color:black}
+.strip{padding:27px 0;border-top:1px solid var(--line);gap:18px;font-size:clamp(17px,2vw,32px);font-weight:500;letter-spacing:-.04em}
+.strip i{font-style:normal;font-size:.7em}
+.stats{border-bottom:1px solid var(--line);padding:36px 0;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.stat{display:flex;align-items:center;gap:15px;color:#444;font-size:16px}
+.stat b{font-size:40px;color:black;letter-spacing:-.05em;font-weight:500}
+.paper{background:#f4f4f2;color:#111;--line:#ccc;--muted:#444;--accent:#111}
+.paper .tag{color:#555}
+.paper summary:hover{color:#666}
+section{padding:90px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:40% 1fr;gap:5%}
+h2{font-size:clamp(36px,4vw,60px);letter-spacing:-.055em;line-height:1.07;margin-top:18px}
+h3{font-size:22px;margin-bottom:8px;letter-spacing:-.025em}
+section p{color:var(--muted);line-height:1.62;max-width:62ch}
+article+article{margin-top:30px}
+summary{cursor:pointer;list-style:none;padding:21px 0;gap:15px;font-size:clamp(21px,2.1vw,30px);letter-spacing:-.03em}
+summary::-webkit-details-marker{display:none}
+summary small{font-size:14px;color:var(--muted);margin-left:auto;letter-spacing:0}
+summary:after{content:'+';color:var(--accent);font:26px monospace}
+[open] summary:after{content:'−'}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+details p{padding:0 40px 24px 0}
+footer{padding:38px 0;font-size:15px}
+@media(max-width:980px){
+ .lead{max-width:50%}.stat{display:block}.stat b{display:block}
+ section{grid-template-columns:1fr;gap:36px;padding:60px 0}
+}
+@media(max-width:700px){
+ .wrap{width:89%}header{height:68px}nav{gap:14px;font-size:13px}nav a:first-child{display:none}.logo{font-size:15px;gap:6px}.logo svg{width:26px}
+ .intro{padding:40px 0 34px;display:flex;flex-direction:column}
+ .art{position:relative;order:1;transform:none;width:69%;margin:16px 0 18px auto;right:auto}
+ h1{font-size:23vw;margin:0 0 0 -.05em}
+ .lead,.btn{order:2}.lead{max-width:100%;font-size:19px;text-wrap:balance}
+ .btn{padding:14px 19px;font-size:15px;margin-top:22px}
+ .strip{display:grid;grid-template-columns:repeat(3,auto);font-size:clamp(13px,4vw,16px);gap:12px;padding:20px 0}
+ .strip i{display:none}
+ .stats{display:grid;grid-template-columns:1fr 1fr;padding:24px 0;gap:17px}
+ .stat{font-size:14px}.stat b{font-size:29px}
+ summary{gap:8px;font-size:19px}summary small{font-size:12px;text-align:right}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<body id="top">
+<div class="hero"><div class="wrap">
+<header><a href="#top" class="logo"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="white" d="M20 0 Q21 19 40 20 Q21 21 20 40 Q19 21 0 20 Q19 19 20 0"/></svg>Клуб 9–11</a>
+<nav><a href="#about">О кружке</a><a href="#exams">Экзамены</a><a href="#team">Команда</a></nav></header>
+<div class="intro">
+<div class="art" aria-hidden="true"><canvas id="mainstar"></canvas><canvas class="mini"></canvas><canvas class="mini two"></canvas></div>
+<h1>После<br>уроков</h1>
+<p class="lead">Бесплатная подготовка к международным экзаменам для <span style="white-space:nowrap">9–11 классов</span></p>
+<a class="btn" href="#exams">Выбрать экзамен <span aria-hidden="true">↘</span></a>
+</div>
+<div class="strip"><a href="#e0">IELTS</a><i>✦</i><a href="#e1">TOEFL</a><i>✦</i><a href="#e2">Duolingo English Test</a><i>✦</i><a href="#e3">HSK</a><i>✦</i><a href="#e4">JLPT</a><i>✦</i><a href="#e5">CSCA</a></div>
+</div></div>
+<div class="paper"><main class="wrap">
+<div class="stats">
+<div class="stat"><b>6</b> экзаменов</div><div class="stat"><b>3</b> языка</div><div class="stat"><b>9–11</b> классы</div><div class="stat"><b>0 ₽</b> за занятия</div>
+</div>
+<section id="exams"><div><div class="tag">01 / Программа</div><h2>Экзамены</h2></div>
+<div id="list"></div></section>
+<section id="about"><div><div class="tag">02 / О кружке</div><h2>Разные цели.<br>Один кабинет.</h2></div>
+<div>
+<article><h3>С чего всё началось</h3><p>Большинство ребят из нашей гуманитарной подгруппы планируют поступать за границу. Одним нужен английский, другим — китайский или японский. А кому-то предстоит ещё и математика. Как найти время на подготовку ко всему этому после школы?</p></article>
+<article><h3>Наша идея</h3><p>Мы решили собираться после уроков и помогать друг другу. Кабинет уже выбрали. Хотим, чтобы у каждого в 9–11 классах была возможность бесплатно готовиться к своему экзамену вместе с другими ребятами.</p></article>
+<article><h3>Как планируем заниматься</h3><p>Сначала разберём формат экзамена. Потом попробуем решить задания на время и вместе обсудим ошибки. На пробном экзамене проверим, что уже получается и к каким темам стоит вернуться.</p></article>
+</div></section>
+<section id="team"><div><div class="tag">03 / Организаторы</div><h2>Команда</h2></div>
+<p>Мы учимся в десятом классе в гуманитарной подгруппе. Вместе придумали этот кружок, выбрали шесть направлений и нашли кабинет для встреч.</p></section>
+<div id="journal"></div>
+</main></div>
+<footer class="wrap"><b>После уроков</b><a href="#top">Наверх ↑</a></footer>
+<script>
+const exams=[
+['IELTS','Английский','Как описать график в письменной части Academic и не перечислять каждую цифру? Потренируемся замечать главное, а для устной части — развивать ответ на примерах.'],
+['TOEFL','Английский','Будем слушать короткие фрагменты на английском, делать заметки и находить в них опору для ответов на вопросы.'],
+['Duolingo English Test','Английский','Попробуем описать одну и ту же фотографию устно и письменно. Сравним ответы и подберём более точные слова.'],
+['HSK','Китайский','Разберём задания по уровням. Будем узнавать знакомые слова на слух и читать тексты, даже если в них встречаются незнакомые иероглифы.'],
+['JLPT','Японский','Нихонго норёку сикэн (日本語能力試験). Сравним похожие грамматические конструкции, повторим кандзи и потренируемся понимать диалоги на слух.'],
+['CSCA','Математика','Готовимся к математической части экзамена для поступления в Китай. Разберём формулировки задач и потренируемся выбирать способ решения.']
+]
+for(const [name,subject,desc] of exams){
+ const item=document.createElement('details')
+ item.innerHTML='<summary>'+name+'<small>'+subject+'</small></summary><p>'+desc+'</p>'
+ document.querySelector('#list').append(item)
+}
+document.querySelectorAll('details').forEach((el,i)=>el.id='e'+i)
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1))
+ if(target?.tagName==='DETAILS')target.open=true
+}
+window.addEventListener('hashchange',reveal)
+document.querySelectorAll('.strip a').forEach(a=>a.onclick=()=>document.getElementById(a.hash.slice(1)).open=true)
+reveal()
+// Пустые разделы скрыты. Заполняйте после согласования публикации.
+const club={
+ participants:null, lessons:null, schedule:'', contact:'',
+ team:[], // {name, contribution}
+ results:[], // {exam, date, count, score} — средний балл группы со шкалой
+ reviews:[], // {text, author}
+ photos:[] // {src, caption}
+}
+function add(parent,tag,text){
+ const node=document.createElement(tag)
+ node.textContent=text
+ parent.append(node)
+ return node
+}
+const stats=document.querySelector('.stats')
+for(const [value,title] of [[club.participants,'Участники'],[club.lessons,'Занятия']]){
+ if(value===null)continue
+ const stat=add(stats,'div','')
+ stat.className='stat'
+ add(stat,'b',value)
+ add(stat,'span',title)
+}
+function block(id,label,title){
+ const section=add(document.querySelector('#journal'),'section','')
+ section.id=id
+ const head=add(section,'div','')
+ add(head,'div',label).className='tag'
+ add(head,'h2',title)
+ return add(section,'div','')
+}
+const team=document.querySelector('#team')
+if(club.team.length){
+ const members=add(team,'div','')
+ members.append(team.querySelector('p'))
+ for(const member of club.team){
+ const card=add(members,'article','')
+ card.style.marginTop='26px'
+ add(card,'h3',member.name)
+ add(card,'p',member.contribution)
+ }
+}
+if(club.results.length){
+ const group=block('results','Практика','Результаты пробников')
+ for(const r of club.results){
+ const row=add(group,'article','')
+ add(row,'h3',r.exam+' · '+r.date)
+ add(row,'p','Число участников — '+r.count+'. Средний балл — '+r.score+'.')
+ }
+}
+if(club.reviews.length){
+ const group=block('reviews','После занятий','Отзывы учеников')
+ for(const r of club.reviews){
+ const row=add(group,'article','')
+ add(row,'h3','«'+r.text+'»')
+ add(row,'p',r.author||'Участник кружка')
+ }
+}
+if(club.photos.length){
+ const group=block('photos','Фотографии','На занятиях')
+ for(const p of club.photos){
+ const row=add(group,'article','')
+ const photo=add(row,'img','')
+ photo.src=p.src;photo.alt=p.caption;photo.loading='lazy';photo.style.width='100%'
+ add(row,'p',p.caption)
+ }
+}
+if(club.schedule||club.contact){
+ const group=block('join','Встречи','Как попасть на занятие')
+ add(group,'h3',club.schedule)
+ add(group,'p',club.contact)
+ add(document.querySelector('nav'),'a','Запись').href='#join'
+}
+function silver(canvas){
+ const n=canvas.width=canvas.height=canvas.id==='mainstar'?1080:260
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n)
+ const pow=.57,abs=Math.abs
+ function height(x,y){
+ const a=Math.sqrt(x*x+.00044),b=Math.sqrt(y*y+.00044)
+ const d=1.11-a**pow-b**pow
+ return Math.sqrt(Math.max(0,d))*(.29+.17*Math.cos(4*x-3*y)+.06*Math.sin(10*y+6*x))
+ }
+ const stops=[[-2,15],[-1,88],[-.83,253],[-.69,230],[-.62,99],[-.5,23],[-.27,8],[-.19,64],[-.15,246],[.04,255],[.15,113],[.31,28],[.39,7],[.44,42],[.46,212],[.6,252],[.71,190],[.86,33],[1.3,8],[2,74]]
+ function reflect(q){
+ for(let i=1;i<stops.length;i++){
+ const [x,b]=stops[i],[p,a]=stops[i-1]
+ if(q<=x)return a+(b-a)*(q-p)/(x-p)
+ }
+ return 30
+ }
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+ let x=i*2/n-1,y=j*2/n-1,h=height(x,y)
+ if(!h)continue
+ let a=(height(x-.001,y)-height(x+.001,y))*500,b=(height(x,y-.001)-height(x,y+.001))*500
+ let z=1/Math.sqrt(1+a*a+b*b),u=2*a*z*z,v=2*b*z*z,w=2*z*z-1
+ const q=.79*v+.38*u-.22*w+.31*Math.sin(4*u+2*w)+.16*Math.sin(4*v+3*w)
+ let l=reflect(q)
+ l+=Math.max(0,.92*u-.23*v+.3*w)**14*245+Math.max(0,-.8*u-.6*w)**22*175
+ l=l*z**.28+252*(1-z**.28)+(Math.random()-.5)*8
+ const k=4*(j*n+i)
+ img.data[k]=img.data[k+1]=img.data[k+2]=l
+ img.data[k+3]=255
+ }
+ ctx.putImageData(img,0,0)
+}
+document.querySelectorAll('.art canvas').forEach(silver)
+</script></body></html>
