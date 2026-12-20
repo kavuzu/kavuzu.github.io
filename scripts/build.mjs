@@ -31,3 +31,7 @@ writeFileSync('_site/version.json', JSON.stringify({
   htmlSha256: createHash('sha256').update(html).digest('hex'),
 }, null, 2) + '\n');
 console.log(`Built ${version}. Source file and research dates are unchanged.`);
+
+// Publish the standalone club page alongside the atlas.
+mkdirSync('_site/exam-club', { recursive: true });
+copyFileSync('exam-club/index.html', '_site/exam-club/index.html');
