@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>После уроков — школьный кружок подготовки к экзаменам</title>
+<title>Beyond Class — школьный кружок подготовки к экзаменам</title>
 <meta name="description" content="Бесплатная подготовка к IELTS, TOEFL, Duolingo English Test, HSK, JLPT и математике CSCA для 9–11 классов.">
 <style>
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ nav{gap:38px;font-size:15px}
 .mini{position:absolute;width:18%;right:3%;top:9%;transform:rotate(-12deg)}
 .mini.two{width:12%;left:5%;top:74%;transform:rotate(-7deg)}
 .tag{font:13px/1.4 'Courier New',monospace;text-transform:uppercase;letter-spacing:.08em;color:#bbb}
-h1{font-size:clamp(80px,13vw,201px);line-height:.84;letter-spacing:-.052em;margin:0 0 .24em -.05em;font-weight:600}
+h1{font-size:clamp(80px,12vw,185px);line-height:.84;letter-spacing:-.052em;margin:0 0 .24em -.05em;font-weight:600}
 .lead{font-size:clamp(19px,1.7vw,27px);line-height:1.26;max-width:22em;letter-spacing:-.029em;text-wrap:balance;color:#ddd}
 .btn{background:white;color:black;width:fit-content;padding:16px 24px;border-radius:35px;font-size:16px;font-weight:500;gap:26px;margin-top:30px}
 .btn:hover{background:#ddd;color:black}
@@ -69,14 +69,26 @@ footer{padding:38px 0;font-size:15px}
  summary{gap:8px;font-size:19px}summary small{font-size:12px;text-align:right}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+nav{margin-left:auto}
+.lang{margin-left:3vw;display:flex;align-items:center;color:#777;font-size:14px}
+.lang button{font:inherit;color:#aaa;background:none;border:0;padding:12px 9px;cursor:pointer}
+.lang button[aria-pressed=true],.lang button:hover{color:white;font-weight:bold}
+@media(max-width:600px){
+ header{height:auto;flex-wrap:wrap;padding-top:10px}
+ nav{order:3;width:100%;justify-content:space-between;padding:8px 0 14px}
+ nav a:first-child{display:block}
+ h1{font-size:22vw}
+}
 </style>
 <body id="top">
 <div class="hero"><div class="wrap">
-<header><a href="#top" class="logo"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="white" d="M20 0 Q21 19 40 20 Q21 21 20 40 Q19 21 0 20 Q19 19 20 0"/></svg>Клуб 9–11</a>
-<nav><a href="#about">О кружке</a><a href="#exams">Экзамены</a><a href="#team">Команда</a></nav></header>
+<header><a href="#top" class="logo"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="white" d="M20 0 Q21 19 40 20 Q21 21 20 40 Q19 21 0 20 Q19 19 20 0"/></svg><span lang="en">Beyond Class</span></a>
+<nav><a href="#about">О кружке</a><a href="#exams">Экзамены</a><a href="#team">Команда</a></nav>
+<div class="lang" role="group" aria-label="Язык"><button lang="ru" aria-label="Русский" aria-pressed="true">RU</button> / <button lang="en" aria-label="English" aria-pressed="false">EN</button></div></header>
 <div class="intro">
 <div class="art" aria-hidden="true"><canvas id="mainstar"></canvas><canvas class="mini"></canvas><canvas class="mini two"></canvas></div>
-<h1>После<br>уроков</h1>
+<h1 lang="en">Beyond<br>Class</h1>
 <p class="lead">Бесплатная подготовка к международным экзаменам для <span style="white-space:nowrap">9–11 классов</span></p>
 <a class="btn" href="#exams">Выбрать экзамен <span aria-hidden="true">↘</span></a>
 </div>
@@ -98,7 +110,7 @@ footer{padding:38px 0;font-size:15px}
 <p>Мы учимся в десятом классе в гуманитарной подгруппе. Вместе придумали этот кружок, выбрали шесть направлений и нашли кабинет для встреч.</p></section>
 <div id="journal"></div>
 </main></div>
-<footer class="wrap"><b>После уроков</b><a href="#top">Наверх ↑</a></footer>
+<footer class="wrap"><b>Beyond Class</b><a href="#top">Наверх ↑</a></footer>
 <script>
 const exams=[
 ['IELTS','Английский','Как описать график в письменной части Academic и не перечислять каждую цифру? Потренируемся замечать главное, а для устной части — развивать ответ на примерах.'],
@@ -193,6 +205,63 @@ if(club.schedule||club.contact){
  add(group,'p',club.contact)
  add(document.querySelector('nav'),'a','Запись').href='#join'
 }
+const translations=[]
+function translate(selector,en){
+ const el=document.querySelector(selector)
+ translations.push({el,ru:el.innerHTML,en})
+}
+translate('title','Beyond Class — Student Exam Prep Club')
+translate('nav a[href="#about"]','About')
+translate('nav a[href="#exams"]','Exams')
+translate('nav a[href="#team"]','Team')
+translate('.lead','Free international exam prep for students in <span style="white-space:nowrap">grades 9–11</span>')
+translate('.btn','Choose an exam <span aria-hidden="true">↘</span>')
+;['<b>6</b> exams','<b>3</b> languages','Grades <b>9–11</b>','<b>Free</b> sessions'].forEach((value,i)=>translate('.stat:nth-child('+(i+1)+')',value))
+translate('#exams .tag','01 / Programme')
+translate('#exams h2','Exams')
+translate('#about .tag','02 / About us')
+translate('#about h2','Different goals.<br>One classroom.')
+translate('#team .tag','03 / Organisers')
+translate('#team h2','Our team')
+translate('#team p','We’re a group of tenth graders studying the humanities. Together, we came up with the idea for Beyond Class, chose six exams to focus on and found a classroom for our meetings.')
+translate('footer a','Back to top ↑')
+const aboutEnglish=[
+ ['How it started','Most of us plan to study abroad. Some of us need English, others Chinese or Japanese. A few of us also have a maths exam to prepare for. How do we fit all that in after school?'],
+ ['Our idea','We decided to meet after school and help each other study. We’ve already picked a classroom. We want everyone in grades 9–11 to have a place to prepare for exams with other students for free.'],
+ ['How we’ll study','First, we’ll explore the exam format. Then we’ll try timed tasks and discuss our mistakes together. A mock exam will help us see what we’ve mastered and what we need to revisit.']
+]
+aboutEnglish.forEach(([heading,body],i)=>{
+ const prefix='#about article:nth-child('+(i+1)+') '
+ translate(prefix+'h3',heading)
+ translate(prefix+'p',body)
+})
+const examsEnglish=[
+ ['English','How do you describe a chart in IELTS Academic Writing without listing every number? We’ll practise spotting key trends. For Speaking, we’ll work on developing answers with examples.'],
+ ['English','We’ll listen to short recordings in English, take notes and use them to answer questions.'],
+ ['English','We’ll describe the same photo out loud and in writing, then compare our answers and look for more precise words.'],
+ ['Chinese','We’ll explore tasks at different HSK levels, listen for familiar words and practise reading passages that contain unfamiliar characters.'],
+ ['Japanese','For the Japanese-Language Proficiency Test (日本語能力試験), we’ll compare similar grammar patterns, review kanji and practise following conversations.'],
+ ['Mathematics','We’ll prepare for the maths section of the CSCA for university admission in China. We’ll break down what each question asks and practise choosing a way to solve it.']
+]
+examsEnglish.forEach(([subject,body],i)=>{
+ translate('#e'+i+' small',subject)
+ translate('#e'+i+' p',body)
+})
+const description=document.querySelector('meta[name=description]')
+const originalDescription=description.content
+const buttons=document.querySelectorAll('.lang button')
+function setLanguage(lang){
+ document.documentElement.lang=lang
+ for(const entry of translations)entry.el.innerHTML=entry[lang]
+ description.content=lang==='en'?'Free IELTS, TOEFL, Duolingo English Test, HSK, JLPT and CSCA maths preparation for grades 9–11.':originalDescription
+ document.querySelector('.lang').setAttribute('aria-label',lang==='en'?'Language':'Язык')
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+}
+buttons.forEach(b=>b.onclick=()=>{
+ setLanguage(b.lang)
+ try{localStorage.setItem('beyond-class.language',b.lang)}catch{}
+})
+try{if(localStorage.getItem('beyond-class.language')==='en')setLanguage('en')}catch{}
 function silver(canvas){
  const n=canvas.width=canvas.height=canvas.id==='mainstar'?1080:260
  const ctx=canvas.getContext('2d'),img=ctx.createImageData(n,n)
