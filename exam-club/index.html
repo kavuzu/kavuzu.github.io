@@ -50,7 +50,11 @@ summary:after{content:'+';color:var(--accent);font:26px monospace}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
 details p{padding:0 40px 24px 0}
-footer{padding:38px 0;font-size:15px}
+footer{padding:42px 0;font-size:15px;display:grid;grid-template-columns:40% 1fr auto;gap:5%;align-items:start}
+footer b{font-size:21px;letter-spacing:-.04em}
+footer p{color:#bbb;margin-top:8px;max-width:48ch}
+footer a{white-space:nowrap}
+@media(max-width:980px){footer{grid-template-columns:1fr auto;gap:22px}footer div{grid-area:2/1/3/3}}
 @media(max-width:980px){
  .lead{max-width:50%}.stat{display:block}.stat b{display:block}
  section{grid-template-columns:1fr;gap:36px;padding:60px 0}
@@ -100,17 +104,17 @@ nav{margin-left:auto}
 </div>
 <section id="exams"><div><div class="tag">01 / Программа</div><h2>Экзамены</h2></div>
 <div id="list"></div></section>
-<section id="about"><div><div class="tag">02 / О кружке</div><h2>Разные цели.<br>Один кабинет.</h2></div>
+<section id="about"><div><div class="tag">02 / О кружке</div><h2>Как появился<br>Beyond Class</h2></div>
 <div>
-<article><h3>С чего всё началось</h3><p>Большинство ребят из нашей гуманитарной подгруппы планируют поступать за границу. Одним нужен английский, другим — китайский или японский. А кому-то предстоит ещё и математика. Как найти время на подготовку ко всему этому после школы?</p></article>
-<article><h3>Наша идея</h3><p>Мы решили собираться после уроков и помогать друг другу. Кабинет уже выбрали. Хотим, чтобы у каждого в 9–11 классах была возможность бесплатно готовиться к своему экзамену вместе с другими ребятами.</p></article>
+<article><h3>Зачем нам кружок</h3><p>Многие из нас планируют поступать за границу. Экзамены у всех разные, а вопрос общий — как совмещать подготовку с учёбой в школе?</p></article>
+<article><h3>Наша идея</h3><p>Мы решили готовиться вместе после уроков. В кружке ученики 9–11 классов могут бесплатно разбирать задания и помогать друг другу с трудными темами.</p></article>
 <article><h3>Как планируем заниматься</h3><p>Сначала разберём формат экзамена. Потом попробуем решить задания на время и вместе обсудим ошибки. На пробном экзамене проверим, что уже получается и к каким темам стоит вернуться.</p></article>
 </div></section>
 <section id="team"><div><div class="tag">03 / Организаторы</div><h2>Команда</h2></div>
-<p>Мы учимся в десятом классе в гуманитарной подгруппе. Вместе придумали этот кружок, выбрали шесть направлений и нашли кабинет для встреч.</p></section>
+<p>В команде Beyond Class объединились десятиклассники из гуманитарной, социально-экономической и технологической групп.</p></section>
 <div id="journal"></div>
 </main></div>
-<footer class="wrap"><b>Beyond Class</b><a href="#top">Наверх ↑</a></footer>
+<footer class="wrap"><b>Beyond Class</b><div id="contacts"><strong>Контакты</strong><p>Чтобы узнать о занятиях или присоединиться, обратись в школе к десятиклассникам из команды Beyond Class.</p></div><a href="#top">Наверх ↑</a></footer>
 <script>
 const exams=[
 ['IELTS','Английский','Как описать график в письменной части Academic и не перечислять каждую цифру? Потренируемся замечать главное, а для устной части — развивать ответ на примерах.'],
@@ -220,14 +224,16 @@ translate('.btn','Choose an exam <span aria-hidden="true">↘</span>')
 translate('#exams .tag','01 / Programme')
 translate('#exams h2','Exams')
 translate('#about .tag','02 / About us')
-translate('#about h2','Different goals.<br>One classroom.')
+translate('#about h2','How Beyond<br>Class began')
 translate('#team .tag','03 / Organisers')
 translate('#team h2','Our team')
-translate('#team p','We’re a group of tenth graders studying the humanities. Together, we came up with the idea for Beyond Class, chose six exams to focus on and found a classroom for our meetings.')
+translate('#team p','We’re tenth graders from three academic tracks — humanities, social sciences and economics, and technology. Together, we started Beyond Class.')
+translate('#contacts strong','Contact')
+translate('#contacts p','To ask about sessions or join the club, talk to one of the tenth graders on the Beyond Class team at school.')
 translate('footer a','Back to top ↑')
 const aboutEnglish=[
- ['How it started','Most of us plan to study abroad. Some of us need English, others Chinese or Japanese. A few of us also have a maths exam to prepare for. How do we fit all that in after school?'],
- ['Our idea','We decided to meet after school and help each other study. We’ve already picked a classroom. We want everyone in grades 9–11 to have a place to prepare for exams with other students for free.'],
+ ['Why we started','Many of us plan to study abroad. We’re taking different exams, but we all have the same question. How do we fit exam prep around schoolwork?'],
+ ['Our idea','We decided to study together after school. Students in grades 9–11 can join for free, work through practice questions and help each other with tricky topics.'],
  ['How we’ll study','First, we’ll explore the exam format. Then we’ll try timed tasks and discuss our mistakes together. A mock exam will help us see what we’ve mastered and what we need to revisit.']
 ]
 aboutEnglish.forEach(([heading,body],i)=>{
