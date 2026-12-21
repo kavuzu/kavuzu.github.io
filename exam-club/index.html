@@ -84,11 +84,16 @@ nav{margin-left:auto}
  nav a:first-child{display:block}
  h1{font-size:22vw}
 }
+#faq summary{font-size:clamp(18px,1.6vw,24px);line-height:1.28}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);align-items:start}
+.stat{display:block;line-height:1.35}
+.stat b{display:block;margin-bottom:5px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 </style>
 <body id="top">
 <div class="hero"><div class="wrap">
 <header><a href="#top" class="logo"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="white" d="M20 0 Q21 19 40 20 Q21 21 20 40 Q19 21 0 20 Q19 19 20 0"/></svg><span lang="en">Beyond Class</span></a>
-<nav><a href="#about">О кружке</a><a href="#exams">Экзамены</a><a href="#team">Команда</a></nav>
+<nav><a href="#about">О кружке</a><a href="#exams">Экзамены</a><a href="#team">Команда</a><a href="#faq" lang="en">FAQ</a></nav>
 <div class="lang" role="group" aria-label="Язык"><button lang="ru" aria-label="Русский" aria-pressed="true">RU</button> / <button lang="en" aria-label="English" aria-pressed="false">EN</button></div></header>
 <div class="intro">
 <div class="art" aria-hidden="true"><canvas id="mainstar"></canvas><canvas class="mini"></canvas><canvas class="mini two"></canvas></div>
@@ -100,36 +105,45 @@ nav{margin-left:auto}
 </div></div>
 <div class="paper"><main class="wrap">
 <div class="stats">
-<div class="stat"><b>6</b> экзаменов</div><div class="stat"><b>3</b> языка</div><div class="stat"><b>9–11</b> классы</div><div class="stat"><b>0 ₽</b> за занятия</div>
+<div class="stat"><b>6</b> экзаменов</div>
+<div class="stat"><b>15</b> участников, включая организаторов</div>
+<div class="stat"><b>2–3</b> занятия в неделю</div>
+<div class="stat"><b>40–80</b> минут на занятие</div>
 </div>
 <section id="exams"><div><div class="tag">01 / Программа</div><h2>Экзамены</h2></div>
 <div id="list"></div></section>
 <section id="about"><div><div class="tag">02 / О кружке</div><h2>Как появился<br>Beyond Class</h2></div>
 <div>
 <article><h3>Зачем нам кружок</h3><p>Многие из нас планируют поступать за границу. Экзамены у всех разные, а вопрос общий — как совмещать подготовку с учёбой в школе?</p></article>
-<article><h3>Наша идея</h3><p>Мы решили готовиться вместе после уроков. В кружке ученики 9–11 классов могут бесплатно разбирать задания и помогать друг другу с трудными темами.</p></article>
-<article><h3>Как планируем заниматься</h3><p>Сначала разберём формат экзамена. Потом попробуем решить задания на время и вместе обсудим ошибки. На пробном экзамене проверим, что уже получается и к каким темам стоит вернуться.</p></article>
+<article><h3>Наша идея</h3><p>Мы собираемся после уроков, вместе разбираем задания и помогаем друг другу со сложными темами. Участвовать могут ученики 9–11 классов. Все занятия бесплатные.</p></article>
+<article><h3>От идеи к занятиям</h3><p>В начале октября 2026 года мы приступили к разработке программы. Сейчас мы проводим занятия в гимназии № 4 Хабаровска при поддержке администрации школы. Планируем вести кружок до окончания 11-го класса в 2028 году.</p></article>
 </div></section>
 <section id="team"><div><div class="tag">03 / Организаторы</div><h2>Команда</h2></div>
-<p>В команде Beyond Class объединились десятиклассники из гуманитарной, социально-экономической и технологической групп.</p></section>
+<p>Все занятия ведут десятиклассники из трёх профильных групп — гуманитарной, социально-экономической и технологической.</p></section>
 <div id="journal"></div>
+<section id="faq"><div><div class="tag">04 / FAQ</div><h2>Частые вопросы</h2></div>
+<div>
+<details><summary>Можно выбрать несколько экзаменов?</summary><p>Да, можно посещать занятия сразу по нескольким направлениям.</p></details>
+<details><summary>Будут ли домашние задания?</summary><p>Да, в программе предусмотрены задания для самостоятельной работы между занятиями.</p></details>
+<details><summary>Как проверить свой прогресс?</summary><p>Мы планируем проводить пробные экзамены. По результатам можно будет понять, какие темы стоит повторить.</p></details>
+</div></section>
 </main></div>
 <footer class="wrap"><b>Beyond Class</b><div id="contacts"><strong>Контакты</strong><p>Чтобы узнать о занятиях или присоединиться, обратись в школе к десятиклассникам из команды Beyond Class.</p></div><a href="#top">Наверх ↑</a></footer>
 <script>
 const exams=[
-['IELTS','Английский','Как описать график в письменной части Academic и не перечислять каждую цифру? Потренируемся замечать главное, а для устной части — развивать ответ на примерах.'],
-['TOEFL','Английский','Будем слушать короткие фрагменты на английском, делать заметки и находить в них опору для ответов на вопросы.'],
-['Duolingo English Test','Английский','Попробуем описать одну и ту же фотографию устно и письменно. Сравним ответы и подберём более точные слова.'],
-['HSK','Китайский','Разберём задания по уровням. Будем узнавать знакомые слова на слух и читать тексты, даже если в них встречаются незнакомые иероглифы.'],
-['JLPT','Японский','Нихонго норёку сикэн (日本語能力試験). Сравним похожие грамматические конструкции, повторим кандзи и потренируемся понимать диалоги на слух.'],
-['CSCA','Математика','Готовимся к математической части экзамена для поступления в Китай. Разберём формулировки задач и потренируемся выбирать способ решения.']
+['IELTS','Английский','Как описать график в письменной части Academic и не перечислять каждую цифру? Учимся выделять главное. В устной части подкрепляем ответ примерами.'],
+['TOEFL','Английский','Слушаем короткие записи на английском, делаем заметки и по ним отвечаем на вопросы.'],
+['Duolingo English Test','Английский','Описываем одну и ту же фотографию устно и письменно. Сравниваем ответы и подбираем более точные слова.'],
+['HSK','Китайский','Разбираем задания по уровням. Учимся узнавать знакомые слова на слух и читать тексты, даже если в них встречаются незнакомые иероглифы.'],
+['JLPT','Японский','Нихонго норёку сикэн (日本語能力試験). Сравниваем похожие грамматические конструкции, повторяем кандзи и учимся понимать диалоги на слух.'],
+['CSCA','Математика','Готовимся к математической части экзамена для поступления в Китай. Разбираем формулировки задач и учимся выбирать способ решения.']
 ]
 for(const [name,subject,desc] of exams){
  const item=document.createElement('details')
  item.innerHTML='<summary>'+name+'<small>'+subject+'</small></summary><p>'+desc+'</p>'
  document.querySelector('#list').append(item)
 }
-document.querySelectorAll('details').forEach((el,i)=>el.id='e'+i)
+document.querySelectorAll('#list details').forEach((el,i)=>el.id='e'+i)
 function reveal(){
  const target=document.getElementById(location.hash.slice(1))
  if(target?.tagName==='DETAILS')target.open=true
@@ -220,21 +234,32 @@ translate('nav a[href="#exams"]','Exams')
 translate('nav a[href="#team"]','Team')
 translate('.lead','Free international exam prep for students in <span style="white-space:nowrap">grades 9–11</span>')
 translate('.btn','Choose an exam <span aria-hidden="true">↘</span>')
-;['<b>6</b> exams','<b>3</b> languages','Grades <b>9–11</b>','<b>Free</b> sessions'].forEach((value,i)=>translate('.stat:nth-child('+(i+1)+')',value))
+;['<b>6</b> exams','<b>15</b> participants, including organisers','<b>2–3</b> sessions a week','<b>40–80</b> minutes per session'].forEach((value,i)=>translate('.stat:nth-child('+(i+1)+')',value))
 translate('#exams .tag','01 / Programme')
 translate('#exams h2','Exams')
 translate('#about .tag','02 / About us')
 translate('#about h2','How Beyond<br>Class began')
 translate('#team .tag','03 / Organisers')
 translate('#team h2','Our team')
-translate('#team p','We’re tenth graders from three academic tracks — humanities, social sciences and economics, and technology. Together, we started Beyond Class.')
+translate('#team p','We’re tenth graders from three academic tracks — humanities, social sciences and economics, and technology. We lead every session ourselves.')
 translate('#contacts strong','Contact')
 translate('#contacts p','To ask about sessions or join the club, talk to one of the tenth graders on the Beyond Class team at school.')
 translate('footer a','Back to top ↑')
+translate('#faq h2','Frequently asked questions')
+const faqEnglish=[
+ ['Can I prepare for more than one exam?','Yes, you can attend sessions for several exams.'],
+ ['Will there be homework?','Yes, the programme includes tasks to work on independently between sessions.'],
+ ['How can I check my progress?','We plan to hold mock exams. Your results will help you decide which topics to review.']
+]
+faqEnglish.forEach(([question,answer],i)=>{
+ const prefix='#faq details:nth-child('+(i+1)+') '
+ translate(prefix+'summary',question)
+ translate(prefix+'p',answer)
+})
 const aboutEnglish=[
  ['Why we started','Many of us plan to study abroad. We’re taking different exams, but we all have the same question. How do we fit exam prep around schoolwork?'],
- ['Our idea','We decided to study together after school. Students in grades 9–11 can join for free, work through practice questions and help each other with tricky topics.'],
- ['How we’ll study','First, we’ll explore the exam format. Then we’ll try timed tasks and discuss our mistakes together. A mock exam will help us see what we’ve mastered and what we need to revisit.']
+ ['Our idea','We meet after school to work through practice questions and help each other with tricky topics. Students in grades 9–11 can join for free.'],
+ ['From idea to practice','We started developing the programme in early October 2026. Sessions are now underway at Gymnasium No. 4 in Khabarovsk with support from the school administration. We plan to run the club until we graduate from Grade 11 in 2028.']
 ]
 aboutEnglish.forEach(([heading,body],i)=>{
  const prefix='#about article:nth-child('+(i+1)+') '
@@ -242,12 +267,12 @@ aboutEnglish.forEach(([heading,body],i)=>{
  translate(prefix+'p',body)
 })
 const examsEnglish=[
- ['English','How do you describe a chart in IELTS Academic Writing without listing every number? We’ll practise spotting key trends. For Speaking, we’ll work on developing answers with examples.'],
- ['English','We’ll listen to short recordings in English, take notes and use them to answer questions.'],
- ['English','We’ll describe the same photo out loud and in writing, then compare our answers and look for more precise words.'],
- ['Chinese','We’ll explore tasks at different HSK levels, listen for familiar words and practise reading passages that contain unfamiliar characters.'],
- ['Japanese','For the Japanese-Language Proficiency Test (日本語能力試験), we’ll compare similar grammar patterns, review kanji and practise following conversations.'],
- ['Mathematics','We’ll prepare for the maths section of the CSCA for university admission in China. We’ll break down what each question asks and practise choosing a way to solve it.']
+ ['English','How do you describe a chart in IELTS Academic Writing without listing every number? We practise spotting key trends. In Speaking, we use examples to develop our answers.'],
+ ['English','We listen to short recordings in English, take notes and use them to answer questions.'],
+ ['English','We describe the same photo out loud and in writing, then compare our answers and look for more precise words.'],
+ ['Chinese','We explore tasks at different HSK levels, listen for familiar words and practise reading passages that contain unfamiliar characters.'],
+ ['Japanese','For the Japanese-Language Proficiency Test (日本語能力試験), we compare similar grammar patterns, review kanji and practise following conversations.'],
+ ['Mathematics','We prepare for the maths section of the CSCA for university admission in China. We break down what each question asks and practise choosing a way to solve it.']
 ]
 examsEnglish.forEach(([subject,body],i)=>{
  translate('#e'+i+' small',subject)
